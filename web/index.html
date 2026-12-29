@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waldtiere</title>
+  <link rel="stylesheet" href="http://home.localhost/shell.css">
+  <script src="http://home.localhost/shell.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+  <script type="module" src="src/game.js"></script>
+</head>
+<body data-animal="squirrel">
+  <canvas id="view" tabindex="-1" aria-label="Forest seen from behind the animal you play"></canvas>
+  <app-bar name="Waldtiere"></app-bar>
+
+  <section class="card intro" aria-labelledby="title">
+    <h2 id="title">Animals of the forest</h2>
+    <p>Five animals share one forest, one day and one year. Play one; the others go on with their day by themselves. Press <kbd>Tab</kbd> to change over.</p>
+    <fieldset id="animals">
+      <legend>Play as</legend>
+      <label><input type="radio" name="animal" value="squirrel" checked> Squirrel</label>
+      <label><input type="radio" name="animal" value="boar"> Wild boar</label>
+      <label><input type="radio" name="animal" value="marten"> Marten</label>
+      <label><input type="radio" name="animal" value="butterfly"> Butterfly</label>
+      <label><input type="radio" name="animal" value="crow"> Crow</label>
+    </fieldset>
+    <div data-for="squirrel">
+      <p>Bury food in autumn, live off it in winter, raise young in spring. Your Kobel (nest) is in the hollow of the big oak. Beware of thieves, the hawk and the marten.</p>
+      <dl>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Run, and climb whatever you run into, <kbd>Shift</kbd> to sprint</dd>
+        <dt><kbd>Space</kbd></dt><dd>Jump towards where you look; branches in reach pull you in</dd>
+        <dt><kbd>Q</kbd></dt><dd>Sniff: faint smells show food buried close by</dd>
+        <dt><kbd>E</kbd></dt><dd>Pick up, bury, dig up, feed, drink, sleep; dig without food to fool a thief</dd>
+        <dt><kbd>F</kbd></dt><dd>Eat what you carry</dd>
+        <dt><kbd>X</kbd> <kbd>C</kbd></dt><dd>Stand up and look; call, scares off thieves</dd>
+      </dl>
+    </div>
+    <div data-for="boar">
+      <p>Start as a striped piglet in a herd, follow your mother, dig for food, grow into a strong sow and raise your own young. Beware of the wolf.</p>
+      <dl>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk, <kbd>Shift</kbd> to run, <kbd>Space</kbd> to jump</dd>
+        <dt><kbd>Q</kbd></dt><dd>Sniff: smells show where to dig</dd>
+        <dt><kbd>E</kbd> hold</dt><dd>Dig with your snout, also while walking</dd>
+        <dt><kbd>E</kbd></dt><dd>Eat, drink, wallow, nurse, sleep in the nest</dd>
+        <dt><kbd>C</kbd></dt><dd>Call the herd or your young</dd>
+      </dl>
+    </div>
+    <div data-for="marten">
+      <p>Hunt mice and squirrels, on the ground and through the trees. Find a mate in summer and raise your young in spring. Your nest is up in a tree.</p>
+      <dl>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Run and climb, <kbd>Shift</kbd> to sprint, <kbd>Ctrl</kbd> to sneak</dd>
+        <dt><kbd>Space</kbd></dt><dd>Leap towards where you look; run or leap into prey to catch it</dd>
+        <dt><kbd>Q</kbd></dt><dd>Sniff: smells show mice and squirrels</dd>
+        <dt><kbd>E</kbd></dt><dd>Feed your young, drink, sleep</dd>
+        <dt><kbd>F</kbd></dt><dd>Eat your catch</dd>
+        <dt><kbd>X</kbd> <kbd>C</kbd></dt><dd>Stand up and look; call</dd>
+      </dl>
+    </div>
+    <div data-for="butterfly">
+      <p>Start as a tiny caterpillar on a buckthorn bush. Eat leaves, grow, turn into a chrysalis and fly off as a brimstone butterfly. You find food only on the bush. Beware of the squirrel and the jay.</p>
+      <dl>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Crawl over leaves, ground and bark; as a butterfly, fly where you look, <kbd>Shift</kbd> for speed</dd>
+        <dt><kbd>E</kbd> hold</dt><dd>Caterpillar: eat the leaf</dd>
+        <dt><kbd>E</kbd></dt><dd>Butterfly: land, drink nectar, lay eggs, sleep</dd>
+        <dt><kbd>Space</kbd></dt><dd>Caterpillar: drop on a silk thread; butterfly: take off, rise</dd>
+      </dl>
+    </div>
+    <div data-for="crow">
+      <p>You and your mate nest at the top of a tall tree. Repair the nest in spring, brood your eggs and feed the chicks. Squirrels are after the eggs: swoop at them until they give up.</p>
+      <dl>
+        <dt><kbd>Space</kbd></dt><dd>Take off, climb</dd>
+        <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Fly where you look, <kbd>S</kbd> slows down, no key glides; on foot, walk</dd>
+        <dt><kbd>Shift</kbd> <kbd>Ctrl</kbd></dt><dd>Fly fast, on foot hop; dive</dd>
+        <dt><kbd>E</kbd></dt><dd>Land, pick up, build, brood, feed, sleep</dd>
+        <dt><kbd>F</kbd></dt><dd>Eat what you carry, peck an enemy</dd>
+        <dt><kbd>Q</kbd> <kbd>C</kbd></dt><dd>Sharp eyes: rings mark food and twigs; caw</dd>
+      </dl>
+    </div>
+    <dl>
+      <dt>Mouse, wheel</dt><dd>Look around, zoom</dd>
+      <dt><kbd>T</kbd><kbd>R</kbd></dt><dd>Skip ahead in the day, change the weather</dd>
+      <dt><kbd>P</kbd></dt><dd>Photo mode</dd>
+    </dl>
+    <label class="field">Picture quality
+      <select id="quality"><option value="auto">Automatic</option><option value="best">Best looking</option><option value="balanced">Balanced</option><option value="smooth">Smoothest</option></select>
+    </label>
+    <div id="loading"><div class="track"><div id="bar"></div></div><p id="status" role="status">Loading the forest</p></div>
+    <div class="actions"><button id="reset" class="link" hidden>Start over</button><button id="play" class="primary" hidden>Play</button></div>
+  </section>
+
+  <aside class="card hud" aria-label="Status">
+    <label>Energy <meter id="energy" min="0" max="1" low="0.25" value="1"></meter></label>
+    <label id="scent-row" hidden>Scent <meter id="scent" min="0" max="1"></meter></label>
+    <p><b id="fact"></b><span id="detail"></span></p>
+    <p><b id="season"></b></p>
+    <p id="family" hidden></p>
+    <p><b id="phase"></b>, <span id="weather"></span></p>
+  </aside>
+  <ul id="smells" class="card" aria-label="Smells around you" hidden></ul>
+  <figure class="card map">
+    <canvas id="map" role="img" aria-label="Map of the trees around you and your nest"></canvas>
+    <figcaption id="map-label"></figcaption>
+  </figure>
+  <p id="message" class="card" role="status"></p>
+  <p id="photo-help" class="card"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <kbd>Q</kbd><kbd>E</kbd> fly, wheel zooms, click saves the picture, <kbd>P</kbd> returns</p>
+  <p id="prompt" class="card" hidden><kbd>E</kbd> <span id="prompt-text"></span></p>
+</body>
+</html>
