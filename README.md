@@ -1,12 +1,20 @@
 # Waldtiere
 
-One forest, several animals: play a red squirrel, a wild boar, a pine marten, a brimstone butterfly or a carrion crow and change over at any time with Tab. They share the same day, weather and year, and the ones you are not playing go on with their lives by themselves. Runs at http://waldtiere.localhost.
+A 3D forest in the browser with five animals to play: a red squirrel, a wild boar, a pine marten, a brimstone butterfly and a carrion crow. Change over at any time with Tab. They share the same day, weather and year, and the ones you are not playing go on with their lives by themselves.
+
+**[Play it](https://lp-pyth.github.io/waldtiere/)** (computer with keyboard and mouse; the first load is large)
+
+![A red squirrel on the forest floor in morning light, with a map of the trees around it](docs/squirrel.jpg)
+
+Built with [three.js](https://threejs.org) and plain JavaScript modules, without a build step. The animals' bodies, fur and movements are generated in code.
+
+## Run it locally
 
 ```sh
-docker compose up -d
+python3 -m http.server 8000 --directory web   # http://localhost:8000
 ```
 
-Needs the proxy in `~/Code/proxy_local`. There is no build step: edit `web/` and reload.
+`compose.yaml` is for a computer with a Traefik proxy on a Docker network called `proxy`.
 
 ## Code (`web/src`)
 - `game.js`: loading, clock, seasons, light, saving, changing over, main loop

@@ -1,0 +1,25 @@
+/* Design tokens and basic controls. */
+:root {
+  color-scheme: light;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font);
+  --text-sm: 0.8125rem; --text-base: 0.9375rem; --text-lg: 1.0625rem;
+  --medium: 500; --semibold: 600;
+  --ink: #1d1d1f; --ink-muted: #6e6e73; --surface: #ffffff; --hover: #f2f2f4; --selected: #e9e9ee; --line: #e3e3e8;
+  --accent: #2f7a3d; --focus: #2f7a3d40;
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s6: 1.5rem; --s8: 2rem;
+  --border: 1px; --radius-sm: 8px; --radius: 12px;
+  --bar: 0rem; --below-bar: 100dvh;
+  font: 400 var(--text-base) / 1.55 var(--font);
+  color: var(--ink);
+  background: #12351f;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+body, h2, p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); }
+.link { padding: 0; border: 0; background: none; font-size: var(--text-sm); color: var(--accent); }
+.link:hover { text-decoration: underline; }
+.primary { padding: var(--s2) var(--s4); border: 0; border-radius: var(--radius-sm); background: var(--accent); color: #ffffff; font-weight: var(--medium); }

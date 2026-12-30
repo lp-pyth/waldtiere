@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Waldtiere</title>
-  <link rel="stylesheet" href="http://home.localhost/shell.css">
-  <script src="http://home.localhost/shell.js"></script>
+  <meta name="description" content="A 3D forest in the browser: play a squirrel, wild boar, marten, butterfly or crow.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="shell.css">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
   <script type="module" src="src/game.js"></script>
 </head>
 <body data-animal="squirrel">
   <canvas id="view" tabindex="-1" aria-label="Forest seen from behind the animal you play"></canvas>
-  <app-bar name="Waldtiere"></app-bar>
 
   <section class="card intro" aria-labelledby="title">
     <h2 id="title">Animals of the forest</h2>
